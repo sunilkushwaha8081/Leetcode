@@ -56,4 +56,4 @@ int main() {
     cout << rs.getRandom() << endl;   // 2
 
     return 0;
-}
+} 

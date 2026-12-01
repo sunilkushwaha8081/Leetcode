@@ -56,4 +56,4 @@ int main() {
     cout << ans[0] << " " << ans[1] << endl;
 
     return 0;
-}
+} 

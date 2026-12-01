@@ -16,7 +16,6 @@ public:
     void first() {
         {
             lock_guard<mutex> lock(mtx);
-
             cout << "first";
             firstDone = true;
         }
@@ -49,9 +48,9 @@ public:
 };
 
 int main() {
+
     Foo obj;
 
-    // Threads kisi bhi order mein start ho sakte hain
     thread t1(&Foo::third, &obj);
     thread t2(&Foo::first, &obj);
     thread t3(&Foo::second, &obj);
@@ -59,6 +58,8 @@ int main() {
     t1.join();
     t2.join();
     t3.join();
+
+    cout << endl;
 
     return 0;
 }
